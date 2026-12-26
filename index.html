@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notes App - Arnab Das</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+.box{max-width:420px;margin:auto}h1{text-align:center}
+textarea,button{width:100%;padding:13px;border:none;border-radius:12px;font-size:16px;margin:5px 0;box-sizing:border-box}
+button{background:#00c853;color:#fff;font-weight:bold}
+.note{background:#222;padding:13px;border-radius:12px;margin:10px 0;white-space:pre-wrap}
+.del{background:#e53935;width:auto;padding:5px 12px}
+</style></head><body><div class="box">
+<h1>Notes App</h1>
+<textarea id="txt" rows="4" placeholder="Note likho..."></textarea>
+<button onclick="add()">Save Note</button>
+<div id="list"></div>
+<p style="text-align:center;opacity:.6">By Arnab Das</p></div>
+<script>
+let data=JSON.parse(localStorage.notes||'[]');
+function save(){localStorage.notes=JSON.stringify(data);show()}
+function add(){if(!txt.value.trim())return;data.unshift(txt.value);txt.value='';save()}
+function del(i){data.splice(i,1);save()}
+function show(){
+ list.innerHTML=data.map((n,i)=>'<div class="note">'+n.replace(/</g,'&lt;')+'<br><button class="del" onclick="del('+i+')">Delete</button></div>').join('')||'<p style="text-align:center;opacity:.6">Abhi koi note nahi</p>';
+}
+show();
+</script></body></html>
